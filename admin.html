@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관리자 페이지 — 생활법률강좌</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+      background: #f1f5f9;
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    /* ── 로그인 화면 ── */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.1);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+    .login-card .icon { font-size: 40px; margin-bottom: 12px; }
+    .login-card h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .login-card p  { font-size: 13px; color: #64748b; margin-bottom: 24px; }
+    .login-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color .2s;
+    }
+    .login-card input:focus { border-color: #1a4fa8; }
+    .login-card .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: #1a4fa8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .login-card .login-btn:hover { background: #1e3a8a; }
+    .login-err {
+      color: #ef4444;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* ── 대시보드 ── */
+    #dashboard { display: none; }
+
+    .topbar {
+      background: #1a4fa8;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar h1 { font-size: 16px; font-weight: 700; }
+    .topbar .right { display: flex; gap: 8px; align-items: center; }
+    .topbar .tag {
+      background: rgba(255,255,255,.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    .logout-btn {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .logout-btn:hover { background: rgba(255,255,255,.25); }
+
+    .container { padding: 24px 20px; max-width: 1000px; margin: 0 auto; }
+
+    /* ── 통계 카드 ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .stat-card .s-label { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+    .stat-card .s-value { font-size: 28px; font-weight: 800; color: #1a4fa8; }
+    .stat-card .s-unit  { font-size: 13px; color: #94a3b8; margin-left: 2px; }
+    .stat-card.green .s-value { color: #16a34a; }
+    .stat-card.orange .s-value { color: #d97706; }
+
+    /* ── 정원 바 ── */
+    .cap-section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .cap-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cap-label { font-size: 13px; color: #64748b; flex-shrink: 0; font-weight: 600; }
+    .cap-track {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .cap-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width .5s;
+    }
+    .cap-fill.ok   { background: linear-gradient(90deg, #1a4fa8, #3b82f6); }
+    .cap-fill.warn { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .cap-fill.full { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .cap-num { font-size: 14px; font-weight: 700; color: #1e293b; flex-shrink: 0; }
+
+    /* ── 액션 버튼 바 ── */
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover:not(:disabled) { opacity: .88; }
+    .btn:active:not(:disabled) { transform: scale(.97); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { background: #1a4fa8; color: #fff; }
+    .btn-green   { background: #16a34a; color: #fff; }
+    .btn-outline { background: #fff; color: #374151; border: 1.5px solid #d1d5db; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+    /* ── 알림 토스트 ── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform .3s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #16a34a; }
+    .toast.error   { background: #dc2626; }
+
+    /* ── 테이블 ── */
+    .table-wrap {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+    .table-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .table-header h2 { font-size: 15px; font-weight: 700; }
+    .search-input {
+      padding: 8px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      width: 180px;
+    }
+    .search-input:focus { border-color: #1a4fa8; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    tbody tr { border-bottom: 1px solid #f1f5f9; transition: background .1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody td { padding: 12px 16px; font-size: 14px; color: #1e293b; }
+    tbody td.secondary { color: #64748b; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge.done   { background: #dcfce7; color: #166534; }
+    .badge.wait   { background: #f1f5f9; color: #64748b; }
+    .badge.error  { background: #fee2e2; color: #991b1b; }
+
+    .empty-row td {
+      text-align: center;
+      padding: 40px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* ── 로딩 ── */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .spinner {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid #e2e8f0;
+      border-top-color: #1a4fa8;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── 탭 ── */
+    .month-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 7px 16px;
+      border-radius: 99px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      font-weight: 600;
+      color: #64748b;
+      transition: all .15s;
+    }
+    .tab-btn.active {
+      background: #1a4fa8;
+      border-color: #1a4fa8;
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      table { font-size: 13px; }
+      thead th, tbody td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── 로그인 화면 ── -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-card">
+    <div class="icon">🏛️</div>
+    <h1>관리자 로그인</h1>
+    <p>생활법률강좌 신청 관리 시스템</p>
+    <input type="password" id="pwInput" placeholder="관리자 비밀번호" autocomplete="current-password">
+    <button class="login-btn" onclick="doLogin()">로그인</button>
+    <div class="login-err" id="loginErr">비밀번호가 올바르지 않습니다.</div>
+  </div>
+</div>
+
+<!-- ── 대시보드 ── -->
+<div id="dashboard">
+
+  <div class="topbar">
+    <h1>📋 생활법률강좌 신청 관리</h1>
+    <div class="right">
+      <span class="tag" id="topMonth">7월</span>
+      <button class="logout-btn" onclick="doLogout()">로그아웃</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 통계 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="s-label">총 신청자</div>
+        <div><span class="s-value" id="statTotal">—</span><span class="s-unit">명</span></div>
+      </div>
+      <div class="stat-card green">
+        <div class="s-label">확인메일 발송</div>
+        <div><span class="s-value" id="statConfirm">—</span><span class="s-unit">명</span></div>
+      </div>
+      <div class="stat-card orange">
+        <div class="s-label">참석메일 미발송</div>
+        <div><span class="s-value" id="statPending">—</span><span class="s-unit">명</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="s-label">남은 정원</div>
+        <div><span class="s-value" id="statRemain">—</span><span class="s-unit">명</span></div>
+      </div>
+    </div>
+
+    <!-- 정원 바 -->
+    <div class="cap-section">
+      <div class="cap-row">
+        <span class="cap-label">정원 현황</span>
+        <div class="cap-track">
+          <div class="cap-fill ok" id="adminCapFill" style="width:0%"></div>
+        </div>
+        <span class="cap-num" id="adminCapNum">— / 20명</span>
+      </div>
+    </div>
+
+    <!-- 월 탭 -->
+    <div class="month-tabs" id="monthTabs">
+      <button class="tab-btn active" onclick="switchMonth('7월', this)">7월</button>
+      <button class="tab-btn" onclick="switchMonth('8월', this)">8월</button>
+      <button class="tab-btn" onclick="switchMonth('9월', this)">9월</button>
+      <button class="tab-btn" onclick="switchMonth('10월', this)">10월</button>
+      <button class="tab-btn" onclick="switchMonth('11월', this)">11월</button>
+      <button class="tab-btn" onclick="switchMonth('12월', this)">12월</button>
+    </div>
+
+    <!-- 액션 버튼 -->
+    <div class="action-bar">
+      <button class="btn btn-primary" id="btnRefresh" onclick="loadApplicants()">
+        🔄 새로고침
+      </button>
+      <button class="btn btn-green" id="btnReminder" onclick="sendReminder()">
+        📧 참석요청 메일 발송
+      </button>
+      <button class="btn btn-outline" onclick="exportCSV()">
+        📥 CSV 내려받기
+      </button>
+    </div>
+
+    <!-- 신청자 테이블 -->
+    <div class="table-wrap">
+      <div class="table-header">
+        <h2 id="tableTitle">7월 신청자 목록</h2>
+        <input class="search-input" type="text" placeholder="🔍 이름·이메일 검색" id="searchInput" oninput="filterTable()">
+      </div>
+      <div id="tableBody">
+        <div class="loading"><span class="spinner"></span>불러오는 중...</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 토스트 -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ============================================================
+  // ★ 여기만 수정하세요
+  // ============================================================
+  const CONFIG = {
+    SCRIPT_URL:    'https://script.google.com/macros/s/AKfycbw97OIoQZ4dhoqrjVwMa0WTjjwz6LTc18nkgl6EEm1Iai7zIBjBsXzrJWDxnqPvKmH2_Q/exec',
+    ADMIN_PW:      'seocho2026',   // 관리자 비밀번호 (Apps Script 쪽과 동일하게 설정)
+    MAX_CAPACITY:  20,
+  };
+  // ============================================================
+
+  let currentMonth = '7월';
+  let allRows = [];
+
+  // ── 로그인 ──
+  function doLogin() {
+    const pw = document.getElementById('pwInput').value;
+    if (pw === CONFIG.ADMIN_PW) {
+      document.getElementById('loginWrap').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      sessionStorage.setItem('admin_auth', 'ok');
+      loadApplicants();
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+    }
+  }
+  document.getElementById('pwInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+
+  function doLogout() {
+    sessionStorage.removeItem('admin_auth');
+    location.reload();
+  }
+
+  // 세션 복원
+  if (sessionStorage.getItem('admin_auth') === 'ok') {
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadApplicants();
+  }
+
+  // ── 월 전환 ──
+  function switchMonth(month, btn) {
+    currentMonth = month;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('topMonth').textContent = month;
+    document.getElementById('tableTitle').textContent = month + ' 신청자 목록';
+    loadApplicants();
+  }
+
+  // ── 신청자 목록 불러오기 ──
+  async function loadApplicants() {
+    document.getElementById('tableBody').innerHTML =
+      '<div class="loading"><span class="spinner"></span>불러오는 중...</div>';
+
+    try {
+      const url = `${CONFIG.SCRIPT_URL}?action=getApplicants&month=${encodeURIComponent(currentMonth)}&password=${encodeURIComponent(CONFIG.ADMIN_PW)}`;
+      const res  = await fetch(url);
+      const data = await res.json();
+
+      if (!data.success) {
+        document.getElementById('tableBody').innerHTML =
+          '<div class="loading">⚠️ ' + (data.error || '데이터를 불러올 수 없습니다') + '</div>';
+        return;
+      }
+
+      allRows = data.rows || [];
+      updateStats();
+      renderTable(allRows);
+    } catch (err) {
+      document.getElementById('tableBody').innerHTML =
+        '<div class="loading">⚠️ 서버 연결 오류. SCRIPT_URL을 확인해 주세요.</div>';
+    }
+  }
+
+  // ── 통계 업데이트 ──
+  function updateStats() {
+    const total   = allRows.length;
+    const confirm = allRows.filter(r => r.confirmSent === '완료').length;
+    const pending = allRows.filter(r => r.reminderSent !== '완료').length;
+    const remain  = Math.max(CONFIG.MAX_CAPACITY - total, 0);
+    const pct     = Math.min(total / CONFIG.MAX_CAPACITY * 100, 100);
+
+    document.getElementById('statTotal').textContent   = total;
+    document.getElementById('statConfirm').textContent = confirm;
+    document.getElementById('statPending').textContent = pending;
+    document.getElementById('statRemain').textContent  = remain;
+    document.getElementById('adminCapNum').textContent = `${total} / ${CONFIG.MAX_CAPACITY}명`;
+
+    const fill = document.getElementById('adminCapFill');
+    fill.style.width = pct + '%';
+    fill.className   = 'cap-fill ' + (pct >= 100 ? 'full' : pct >= 70 ? 'warn' : 'ok');
+  }
+
+  // ── 테이블 렌더링 ──
+  function renderTable(rows) {
+    if (rows.length === 0) {
+      document.getElementById('tableBody').innerHTML =
+        '<table><tbody><tr class="empty-row"><td colspan="7">신청자가 없습니다.</td></tr></tbody></table>';
+      return;
+    }
+
+    const tbody = rows.map((r, i) => `
+      <tr>
+        <td class="secondary">${i + 1}</td>
+        <td>${esc(r.name)}</td>
+        <td class="secondary">${esc(r.email)}</td>
+        <td class="secondary">${esc(r.phone)}</td>
+        <td class="secondary">${esc(r.timestamp)}</td>
+        <td><span class="badge ${r.confirmSent === '완료' ? 'done' : r.confirmSent === '오류' ? 'error' : 'wait'}">${r.confirmSent || '대기'}</span></td>
+        <td><span class="badge ${r.reminderSent === '완료' ? 'done' : r.reminderSent === '오류' ? 'error' : 'wait'}">${r.reminderSent || '대기'}</span></td>
+      </tr>`).join('');
+
+    document.getElementById('tableBody').innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>NO</th><th>이름</th><th>이메일</th><th>연락처</th>
+            <th>신청일시</th><th>확인메일</th><th>참석메일</th>
+          </tr>
+        </thead>
+        <tbody>${tbody}</tbody>
+      </table>`;
+  }
+
+  // ── 검색 필터 ──
+  function filterTable() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = allRows.filter(r =>
+      r.name.toLowerCase().includes(q) || r.email.toLowerCase().includes(q)
+    );
+    renderTable(filtered);
+  }
+
+  // ── 참석요청 메일 발송 ──
+  async function sendReminder() {
+    const pending = allRows.filter(r => r.reminderSent !== '완료').length;
+    if (pending === 0) { showToast('모든 신청자에게 이미 발송되었습니다.', 'success'); return; }
+
+    if (!confirm(`미발송 신청자 ${pending}명에게 참석요청 메일을 보내겠습니까?`)) return;
+
+    const btn = document.getElementById('btnReminder');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" style="border-top-color:#fff"></span>발송 중...';
+
+    try {
+      const res = await fetch(CONFIG.SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action:   'sendReminder',
+          month:    currentMonth,
+          password: CONFIG.ADMIN_PW,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`✅ ${data.sent}명에게 참석요청 메일을 발송했습니다.`, 'success');
+        setTimeout(loadApplicants, 1000);
+      } else {
+        showToast('❌ ' + (data.error || '발송 오류'), 'error');
+      }
+    } catch (_) {
+      showToast('❌ 네트워크 오류가 발생했습니다.', 'error');
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '📧 참석요청 메일 발송';
+  }
+
+  // ── CSV 내려받기 ──
+  function exportCSV() {
+    if (allRows.length === 0) { showToast('내려받을 데이터가 없습니다.', 'error'); return; }
+    const header = ['NO', '이름', '이메일', '연락처', '신청일시', '확인메일', '참석메일'];
+    const rows   = allRows.map((r, i) =>
+      [i+1, r.name, r.email, r.phone, r.timestamp, r.confirmSent||'대기', r.reminderSent||'대기']
+        .map(v => `"${String(v).replace(/"/g,'""')}"`)
+        .join(',')
+    );
+    const csv  = '﻿' + [header.join(','), ...rows].join('\n'); // BOM for Excel
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url;
+    a.download = `${currentMonth}_생활법률강좌_신청자.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ── 유틸 ──
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  let toastTimer;
+  function showToast(msg, type) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className   = `toast ${type || ''} show`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>

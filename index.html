@@ -6,99 +6,324 @@
   <title>생활법률강좌 신청 — 서초구청</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif; background: #f0f4ff; min-height: 100vh; display: flex; flex-direction: column; }
-    header { background: linear-gradient(135deg, #1a4fa8 0%, #2563c7 100%); color: #fff; padding: 20px 24px 24px; text-align: center; }
+
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── 헤더 ── */
+    header {
+      background: linear-gradient(135deg, #1a4fa8 0%, #2563c7 100%);
+      color: #fff;
+      padding: 20px 24px 24px;
+      text-align: center;
+    }
     header .org { font-size: 13px; opacity: .8; margin-bottom: 6px; letter-spacing: 1px; }
     header h1  { font-size: 22px; font-weight: 700; line-height: 1.3; }
-    main { flex: 1; display: flex; justify-content: center; padding: 28px 16px 48px; }
-    .card { background: #fff; border-radius: 16px; box-shadow: 0 4px 24px rgba(26,79,168,.12); width: 100%; max-width: 560px; overflow: hidden; }
-    .info-banner { background: #f0f4ff; border-bottom: 1px solid #dce6ff; padding: 20px 28px; }
-    .info-banner h2 { font-size: 16px; color: #1a4fa8; margin-bottom: 12px; font-weight: 700; }
-    .info-grid { display: grid; gap: 8px; }
-    .info-row { display: flex; gap: 10px; font-size: 14px; align-items: flex-start; }
-    .info-label { color: #6b7280; min-width: 56px; font-weight: 600; flex-shrink: 0; }
+
+    /* ── 메인 카드 ── */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(26,79,168,.12);
+      width: 100%;
+      max-width: 560px;
+      overflow: hidden;
+    }
+
+    /* ── 강좌 정보 배너 ── */
+    .info-banner {
+      background: #f0f4ff;
+      border-bottom: 1px solid #dce6ff;
+      padding: 20px 28px;
+    }
+    .info-banner h2 {
+      font-size: 16px;
+      color: #1a4fa8;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .info-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .info-row {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      align-items: flex-start;
+    }
+    .info-label {
+      color: #6b7280;
+      min-width: 56px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
     .info-value { color: #1f2937; line-height: 1.5; }
-    .capacity-bar { margin-top: 16px; background: #fff; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+
+    /* ── 정원 배지 ── */
+    .capacity-bar {
+      margin-top: 16px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
     .cap-label { font-size: 12px; color: #6b7280; flex-shrink: 0; }
-    .cap-track { flex: 1; height: 8px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
-    .cap-fill { height: 100%; background: linear-gradient(90deg, #1a4fa8, #3b82f6); border-radius: 99px; transition: width .4s; }
+    .cap-track {
+      flex: 1;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .cap-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1a4fa8, #3b82f6);
+      border-radius: 99px;
+      transition: width .4s;
+    }
     .cap-count { font-size: 13px; font-weight: 700; color: #1a4fa8; flex-shrink: 0; }
+
+    /* ── 폼 ── */
     .form-body { padding: 28px; }
     .form-group { margin-bottom: 20px; }
-    .form-group label { display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
     .form-group label .req { color: #ef4444; margin-left: 2px; }
-    .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="tel"] { width: 100%; padding: 12px 14px; border: 1.5px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; transition: border-color .2s, box-shadow .2s; outline: none; color: #1f2937; }
-    .form-group input:focus { border-color: #1a4fa8; box-shadow: 0 0 0 3px rgba(26,79,168,.12); }
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      color: #1f2937;
+    }
+    .form-group input:focus {
+      border-color: #1a4fa8;
+      box-shadow: 0 0 0 3px rgba(26,79,168,.12);
+    }
     .form-group input.error { border-color: #ef4444; }
-    .form-group .hint { font-size: 12px; color: #9ca3af; margin-top: 4px; }
-    .form-group .err-msg { font-size: 12px; color: #ef4444; margin-top: 4px; display: none; }
-    .consent-box { background: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 14px; margin-bottom: 20px; }
-    .consent-box .consent-text { font-size: 12px; color: #6b7280; line-height: 1.6; margin-bottom: 12px; }
+    .form-group .hint {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+    .form-group .err-msg {
+      font-size: 12px;
+      color: #ef4444;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* ── 동의 박스 ── */
+    .consent-box {
+      background: #f9fafb;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .consent-box .consent-text {
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
     .consent-box .consent-text strong { color: #374151; }
-    .consent-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .consent-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: #1a4fa8; cursor: pointer; flex-shrink: 0; }
-    .consent-check span { font-size: 14px; font-weight: 600; color: #1f2937; }
-    .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, #1a4fa8 0%, #2563c7 100%); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; transition: opacity .2s, transform .1s; letter-spacing: .5px; }
+    .consent-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .consent-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #1a4fa8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .consent-check span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    /* ── 제출 버튼 ── */
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #1a4fa8 0%, #2563c7 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity .2s, transform .1s;
+      letter-spacing: .5px;
+    }
     .btn-submit:hover:not(:disabled) { opacity: .92; }
     .btn-submit:active:not(:disabled) { transform: scale(.98); }
-    .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; }
-    .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 6px; }
+    .btn-submit:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    /* ── 로딩 스피너 ── */
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .result-screen { display: none; padding: 48px 28px; text-align: center; }
+
+    /* ── 성공/에러 화면 ── */
+    .result-screen {
+      display: none;
+      padding: 48px 28px;
+      text-align: center;
+    }
     .result-icon { font-size: 56px; margin-bottom: 16px; }
     .result-title { font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
     .result-desc  { font-size: 14px; color: #6b7280; line-height: 1.7; }
-    .result-info-box { background: #f0f4ff; border-radius: 10px; padding: 16px 20px; margin: 20px 0; text-align: left; }
+    .result-info-box {
+      background: #f0f4ff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      text-align: left;
+    }
     .result-info-box p { font-size: 14px; color: #374151; line-height: 1.8; }
-    .closed-banner { background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 10px; padding: 20px; margin: 28px; text-align: center; }
+
+    /* ── 마감 화면 ── */
+    .closed-banner {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 28px;
+      text-align: center;
+    }
     .closed-banner .icon { font-size: 32px; margin-bottom: 8px; }
     .closed-banner p { font-size: 14px; color: #991b1b; line-height: 1.6; }
-    footer { text-align: center; padding: 20px; font-size: 12px; color: #9ca3af; }
-    @media (max-width: 480px) { header h1 { font-size: 18px; } .form-body { padding: 20px; } }
+
+    /* ── 푸터 ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 18px; }
+      .form-body { padding: 20px; }
+    }
   </style>
 </head>
 <body>
+
 <header>
   <div class="org">서초구청 자치행정과</div>
   <h1>아·태 사법정의 허브 서초역 라운지<br>생활법률강좌 신청</h1>
 </header>
+
 <main>
   <div class="card">
+
+    <!-- 강좌 정보 배너 -->
     <div class="info-banner" id="infoBanner">
       <h2>📌 이번 달 강좌 안내</h2>
       <div class="info-grid">
-        <div class="info-row"><span class="info-label">주 제</span><span class="info-value" id="lec-title">—</span></div>
-        <div class="info-row"><span class="info-label">일 시</span><span class="info-value" id="lec-date">—</span></div>
-        <div class="info-row"><span class="info-label">장 소</span><span class="info-value" id="lec-place">—</span></div>
-        <div class="info-row"><span class="info-label">문 의</span><span class="info-value" id="lec-contact">—</span></div>
+        <div class="info-row">
+          <span class="info-label">주 제</span>
+          <span class="info-value" id="lec-title">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">일 시</span>
+          <span class="info-value" id="lec-date">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">장 소</span>
+          <span class="info-value" id="lec-place">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">문 의</span>
+          <span class="info-value" id="lec-contact">—</span>
+        </div>
       </div>
+
+      <!-- 정원 표시 -->
       <div class="capacity-bar">
         <span class="cap-label">신청 현황</span>
-        <div class="cap-track"><div class="cap-fill" id="capFill" style="width:0%"></div></div>
+        <div class="cap-track">
+          <div class="cap-fill" id="capFill" style="width:0%"></div>
+        </div>
         <span class="cap-count" id="capCount">— / —</span>
       </div>
     </div>
+
+    <!-- 마감 배너 (정원 초과 시 표시) -->
     <div class="closed-banner" id="closedBanner" style="display:none;">
       <div class="icon">🔴</div>
-      <p><strong>신청이 마감되었습니다.</strong><br>다음 달 강좌 신청은 서초구청 공지사항을 확인해 주세요.<br>문의: 자치행정과 <strong id="closed-contact"></strong></p>
+      <p><strong>신청이 마감되었습니다.</strong><br>
+      다음 달 강좌 신청은 서초구청 공지사항을 확인해 주세요.<br>
+      문의: 자치행정과 <strong id="closed-contact"></strong></p>
     </div>
+
+    <!-- 신청 폼 -->
     <form class="form-body" id="applyForm" novalidate>
+
       <div class="form-group">
         <label for="name">이름<span class="req">*</span></label>
         <input type="text" id="name" placeholder="홍길동" maxlength="30" autocomplete="name">
         <div class="err-msg" id="nameErr">이름을 입력해 주세요.</div>
       </div>
+
       <div class="form-group">
         <label for="email">이메일<span class="req">*</span></label>
         <input type="email" id="email" placeholder="example@email.com" autocomplete="email">
         <div class="hint">신청 확인 메일이 이 주소로 발송됩니다.</div>
         <div class="err-msg" id="emailErr">올바른 이메일 주소를 입력해 주세요.</div>
       </div>
+
       <div class="form-group">
         <label for="phone">연락처<span class="req">*</span></label>
         <input type="tel" id="phone" placeholder="010-0000-0000" maxlength="13" autocomplete="tel">
         <div class="err-msg" id="phoneErr">연락처를 입력해 주세요.</div>
       </div>
+
+      <!-- 개인정보 동의 -->
       <div class="consent-box">
         <div class="consent-text">
           <strong>개인정보 수집 및 이용 안내</strong><br>
@@ -112,45 +337,70 @@
         </label>
         <div class="err-msg" id="consentErr">개인정보 수집 및 이용에 동의해 주세요.</div>
       </div>
+
       <button type="submit" class="btn-submit" id="submitBtn">신청하기</button>
     </form>
+
+    <!-- 성공 화면 -->
     <div class="result-screen" id="successScreen">
       <div class="result-icon">✅</div>
       <div class="result-title">신청이 완료되었습니다!</div>
-      <div class="result-info-box"><p id="successDetail"></p></div>
-      <div class="result-desc">입력하신 이메일로 확인 메일을 발송했습니다.<br>참석이 어려우실 경우 미리 연락해 주세요.</div>
+      <div class="result-info-box">
+        <p id="successDetail"></p>
+      </div>
+      <div class="result-desc">
+        입력하신 이메일로 확인 메일을 발송했습니다.<br>
+        참석이 어려우실 경우 미리 연락해 주세요.
+      </div>
     </div>
+
+    <!-- 오류 화면 -->
     <div class="result-screen" id="errorScreen">
       <div class="result-icon">⚠️</div>
       <div class="result-title">오류가 발생했습니다</div>
       <div class="result-desc" id="errorMsg">잠시 후 다시 시도해 주세요.</div>
       <button onclick="location.reload()" style="margin-top:20px;padding:10px 24px;background:#1a4fa8;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit;">다시 시도</button>
     </div>
+
   </div>
 </main>
-<footer>서초구청 자치행정과 · 대한민국 공식 전자정부 누리집</footer>
+
+<footer>
+  서초구청 자치행정과 · 대한민국 공식 전자정부 누리집
+</footer>
+
 <script>
+  // ============================================================
+  // ★ 여기만 수정하세요
+  // ============================================================
   const CONFIG = {
-    SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbw97OIoQZ4dhoqrjVwMa0WTjjwz6LTc18nkgl6EEm1Iai7zIBjBsXzrJWDxnqPvKmH2_Q/exec',
-    LECTURE_TITLE: '증여와 상속',
-    LECTURE_DATE: '2026년 7월 21일(화) 15:00~16:00',
-    LECTURE_PLACE: '아·태 사법정의 허브 서초역 라운지\n서초구 서초대로 240, 서초동일하이빌 B126',
+    SCRIPT_URL:      'https://script.google.com/macros/s/AKfycbw97OIoQZ4dhoqrjVwMa0WTjjwz6LTc18nkgl6EEm1Iai7zIBjBsXzrJWDxnqPvKmH2_Q/exec', // Apps Script 배포 URL
+    LECTURE_TITLE:   '증여와 상속',
+    LECTURE_DATE:    '2026년 7월 21일(화) 15:00~16:00',
+    LECTURE_PLACE:   '아·태 사법정의 허브 서초역 라운지\n서초구 서초대로 240, 서초동일하이빌 B126',
     LECTURE_CONTACT: '02-2155-8641',
-    MAX_CAPACITY: 20,
+    MAX_CAPACITY:    20,
   };
-  document.getElementById('lec-title').textContent = CONFIG.LECTURE_TITLE;
-  document.getElementById('lec-date').textContent = CONFIG.LECTURE_DATE;
-  document.getElementById('lec-place').textContent = CONFIG.LECTURE_PLACE;
+  // ============================================================
+
+  // 강좌 정보 렌더링
+  document.getElementById('lec-title').textContent   = CONFIG.LECTURE_TITLE;
+  document.getElementById('lec-date').textContent    = CONFIG.LECTURE_DATE;
+  document.getElementById('lec-place').textContent   = CONFIG.LECTURE_PLACE;
   document.getElementById('lec-contact').textContent = CONFIG.LECTURE_CONTACT;
   document.getElementById('closed-contact').textContent = CONFIG.LECTURE_CONTACT;
+
+  // 현재 신청자 수 조회
   async function loadCapacity() {
     try {
-      const res = await fetch(CONFIG.SCRIPT_URL + '?action=getCount');
+      const res  = await fetch(CONFIG.SCRIPT_URL + '?action=getCount');
       const data = await res.json();
       const count = data.count || 0;
-      const pct = Math.min(Math.round(count / CONFIG.MAX_CAPACITY * 100), 100);
+      const pct   = Math.min(Math.round(count / CONFIG.MAX_CAPACITY * 100), 100);
+
       document.getElementById('capFill').style.width = pct + '%';
       document.getElementById('capCount').textContent = `${count} / ${CONFIG.MAX_CAPACITY}명`;
+
       if (count >= CONFIG.MAX_CAPACITY) {
         document.getElementById('applyForm').style.display = 'none';
         document.getElementById('closedBanner').style.display = 'block';
@@ -160,52 +410,75 @@
     }
   }
   loadCapacity();
+
+  // 전화번호 자동 하이픈
   document.getElementById('phone').addEventListener('input', function () {
     let v = this.value.replace(/\D/g, '');
-    if (v.length <= 3) this.value = v;
-    else if (v.length <= 7) this.value = v.slice(0,3) + '-' + v.slice(3);
-    else if (v.length <= 11) this.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7);
-    else this.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
+    if (v.length <= 3)        this.value = v;
+    else if (v.length <= 7)   this.value = v.slice(0,3) + '-' + v.slice(3);
+    else if (v.length <= 11)  this.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7);
+    else                      this.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
   });
+
+  // 폼 유효성 검사
   function validate() {
     let ok = true;
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
     const consent = document.getElementById('consent').checked;
+
     const show = (id, field, cond) => {
       const el = document.getElementById(id + 'Err');
       const inp = document.getElementById(field);
       if (!cond) { el.style.display = 'block'; inp.classList.add('error'); ok = false; }
-      else { el.style.display = 'none'; inp.classList.remove('error'); }
+      else        { el.style.display = 'none';  inp.classList.remove('error'); }
     };
-    show('name', 'name', name.length >= 2);
+
+    show('name',  'name',  name.length >= 2);
     show('email', 'email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
     show('phone', 'phone', phone.length >= 9);
-    const consentEl = document.getElementById('consentErr');
+
+    const consentEl  = document.getElementById('consentErr');
     if (!consent) { consentEl.style.display = 'block'; ok = false; }
-    else { consentEl.style.display = 'none'; }
+    else           { consentEl.style.display = 'none'; }
+
     return ok;
   }
+
+  // 폼 제출
   document.getElementById('applyForm').addEventListener('submit', async function (ev) {
     ev.preventDefault();
     if (!validate()) return;
+
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span>신청 중...';
+
     const payload = {
-      action: 'submit',
-      name: document.getElementById('name').value.trim(),
-      email: document.getElementById('email').value.trim(),
-      phone: document.getElementById('phone').value.trim(),
+      action:  'submit',
+      name:    document.getElementById('name').value.trim(),
+      email:   document.getElementById('email').value.trim(),
+      phone:   document.getElementById('phone').value.trim(),
       consent: true,
-      lecture: { title: CONFIG.LECTURE_TITLE, date: CONFIG.LECTURE_DATE, place: CONFIG.LECTURE_PLACE, contact: CONFIG.LECTURE_CONTACT }
+      lecture: {
+        title:   CONFIG.LECTURE_TITLE,
+        date:    CONFIG.LECTURE_DATE,
+        place:   CONFIG.LECTURE_PLACE,
+        contact: CONFIG.LECTURE_CONTACT,
+      }
     };
+
     try {
-      const res = await fetch(CONFIG.SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const res  = await fetch(CONFIG.SCRIPT_URL, {
+        method: 'POST',
+        body:   JSON.stringify(payload),
+      });
       const data = await res.json();
+
       document.getElementById('applyForm').style.display = 'none';
       document.getElementById('infoBanner').style.display = 'none';
+
       if (data.success) {
         document.getElementById('successDetail').innerHTML =
           `<strong>${payload.name}</strong> 님의 신청이 완료되었습니다.<br><br>` +
@@ -227,4 +500,4 @@
   });
 </script>
 </body>
-</html><!DOCTYPE html><html lang="ko"><head><title>TEST</title></head><body><h1>Hello</h1></body></html>
+</html>
